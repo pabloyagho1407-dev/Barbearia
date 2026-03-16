@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pablin do Corte</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body{
+  font-family:'Montserrat', sans-serif;
+  color:white;
+  text-align:center;
+  background: url('fundo.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* HEADER */
+header{
+  background: rgba(0,0,0,0.6);
+  padding:60px 20px;
+  border-bottom: 4px solid #25D366;
+}
+header h1{font-size:3rem; margin-bottom:10px; color:#fff;}
+header p{font-size:1.2rem; color:#ddd; margin-bottom:20px;}
+
+/* SEÇÕES */
+section{padding:50px 20px; max-width:1200px; margin:0 auto;}
+h2{font-size:2rem; margin-bottom:30px; color:#25D366; text-align:center;}
+
+/* SERVIÇOS */
+.servicos{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+}
+.servicos div{
+  background: rgba(0,0,0,0.6);
+  padding:25px 30px;
+  border-radius:15px;
+  min-width:200px;
+  text-align:center;
+  box-shadow:0 5px 15px rgba(0,0,0,0.5);
+  transition:0.3s;
+}
+.servicos div:hover{transform:translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,0.7);}
+.servicos div p{font-size:1.1rem; color:#fff; font-weight:600;}
+
+/* GALERIA */
+.galeria{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+.galeria img{
+  width:100%;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.5);
+  transition:0.3s;
+}
+.galeria img:hover{transform:scale(1.05);}
+
+/* AGENDAMENTO */
+#agendamento{
+  background: rgba(0,0,0,0.6);
+  padding:40px;
+  border-radius:15px;
+  max-width:500px;
+  margin:50px auto;
+  box-shadow:0 5px 15px rgba(0,0,0,0.5);
+}
+#agendamento input{
+  width:100%;
+  padding:12px 15px;
+  margin:10px 0;
+  border-radius:10px;
+  border:none;
+  font-size:16px;
+}
+#agendamento button{
+  padding:15px 25px;
+  background:#25D366;
+  color:white;
+  border:none;
+  border-radius:12px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+  margin-top:10px;
+}
+#agendamento button:hover{background:#1ebe57;}
+
+/* BOTÃO GRUPO */
+#grupo{
+  display:inline-block;
+  margin-top:20px;
+  padding:12px 20px;
+  background:#128C7E;
+  color:white;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:700;
+  transition:0.3s;
+}
+#grupo:hover{background:#0f6b5c;}
+
+/* FOOTER */
+footer{
+  background: rgba(0,0,0,0.7);
+  text-align:center;
+  padding:40px 20px;
+  margin-top:50px;
+  color:#ccc;
+}
+
+/* MASCOTE */
+#mascote{
+  position:fixed;
+  bottom:20px;
+  left:-200px;
+  animation:entrar 2s forwards, sair 2s forwards 8s;
+  z-index:1000;
+}
+#mascote img{width:120px;}
+@keyframes entrar{from{left:-200px;} to{left:20px;}}
+@keyframes sair{from{left:20px;} to{left:110%;}}
+
+/* BOTÃO FLUTUANTE WHATSAPP */
+#whatsapp{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  background:#25D366;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  box-shadow:0 5px 15px rgba(0,0,0,0.5);
+  transition:0.3s;
+  z-index:1000;
+}
+#whatsapp:hover{transform:scale(1.1);}
+#whatsapp img{width:35px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💈 Pablin do Corte</h1>
+<p>Barbeiro Profissional | Paraguaçu Paulista</p>
+</header>
+
+<section id="agendamento">
+<h2>Agende seu corte</h2>
+<input type="text" id="nome" placeholder="Seu nome">
+<input type="date" id="data">
+<input type="time" id="hora">
+<button onclick="agendar()">Agendar via WhatsApp</button>
+<br>
+<a id="grupo" href="https://chat.whatsapp.com/Ee8lSzd10qb26BJ4eOChe8?mode=gi_t" target="_blank">🎉 GP da Barbearia - Sorteios</a>
+</section>
+
+<section>
+<h2>Serviços</h2>
+<div class="servicos">
+  <div><p>Corte — R$20</p></div>
+  <div><p>Corte + Freestyle — R$30</p></div>
+  <div><p>Social — R$15</p></div>
+  <div><p>Sobrancelha — R$5</p></div>
+  <div><p>Barba — R$10</p></div>
+</div>
+</section>
+
+<section>
+<h2>Meus Cortes</h2>
+<div class="galeria">
+<img src="corte1.jpg">
+<img src="corte2.jpg">
+<img src="corte3.jpg">
+<img src="corte4.jpg">
+<img src="corte5.jpg">
+<img src="corte6.jpg">
+<img src="corte7.jpg">
+</div>
+</section>
+
+<footer>
+<p>📍 Paraguaçu Paulista</p>
+<p>📲 WhatsApp: 18 99640-7641</p>
+</footer>
+
+<!-- Mascote -->
+<div id="mascote">
+<img src="mascote.png" alt="Mascote Barbeiro">
+</div>
+
+<!-- Botão WhatsApp flutuante -->
+<a id="whatsapp" href="https://wa.me/5518996407641?text=Quero%20agendar%20um%20corte">
+<img src="https://cdn-icons-png.flaticon.com/512/124/124034.png" alt="WhatsApp">
+</a>
+
+<script>
+function agendar(){
+  const nome = document.getElementById('nome').value;
+  const data = document.getElementById('data').value;
+  const hora = document.getElementById('hora').value;
+  if(!nome || !data || !hora){
+    alert("Preencha todos os campos!");
+    return;
+  }
+  const msg = `Olá, meu nome é ${nome}. Gostaria de agendar um corte no dia ${data} às ${hora}.`;
+  window.open(`https://wa.me/5518996407641?text=${encodeURIComponent(msg)}`, '_blank');
+}
+</script>
+
+</body>
+</html>
